@@ -1,0 +1,251 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #1a1a2e;
+    --secondary-color: #16213e;
+    --accent-color: #0f3460;
+    --highlight-color: #e94560;
+    --text-color: #dcdcdc;
+    --card-bg: #1f2947;
+    --popup-bg: #2d3a57;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--primary-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevent horizontal scroll from popups */
+}
+
+header {
+    background-color: var(--secondary-color);
+    text-align: center;
+    padding: 2rem 1rem;
+    border-bottom: 2px solid var(--accent-color);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    color: var(--highlight-color);
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    background-color: var(--secondary-color);
+    padding: 0.5rem 0;
+}
+
+.tab-link {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    padding: 1rem 1.5rem;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: background-color 0.3s, color 0.3s;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-link:hover {
+    background-color: var(--accent-color);
+}
+
+.tab-link.active {
+    color: var(--highlight-color);
+    border-bottom: 3px solid var(--highlight-color);
+}
+
+.tab-content {
+    display: none;
+    padding: 2rem 1rem;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative; /* Needed for positioning popups relative to grid items */
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+    position: relative; /* For popup positioning */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.card-content {
+    padding: 1rem;
+}
+
+.card-title {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.2rem;
+}
+
+.card-rating {
+    font-weight: bold;
+    color: var(--highlight-color);
+}
+
+/* --- Popup Styles --- */
+.popup {
+    position: absolute;
+    background-color: var(--popup-bg);
+    border-radius: 8px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+    padding: 1.5rem;
+    max-width: 350px;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    transform: translateY(10px); /* Initial state for slide-up effect */
+    pointer-events: none; /* Allows clicks to pass through when hidden */
+    top: 100%; /* Position below the card */
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+}
+
+.popup.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+    pointer-events: all;
+}
+
+.popup-title {
+    color: var(--highlight-color);
+    font-size: 1.4rem;
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+}
+
+.popup-summary {
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+    line-height: 1.5;
+}
+
+.popup-actors {
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+}
+
+.popup-rating {
+    font-weight: bold;
+    color: var(--highlight-color);
+    font-size: 1.1rem;
+}
+
+.search-container {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+#actor-search-input {
+    padding: 0.8rem;
+    width: 300px;
+    border: 2px solid var(--accent-color);
+    border-radius: 5px;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    font-size: 1rem;
+}
+
+#actor-search-button {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--highlight-color);
+    color: #fff;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-left: 0.5rem;
+    transition: background-color 0.3s;
+}
+
+#actor-search-button:hover {
+    background-color: #d83c54;
+}
+
+#actor-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.actor-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 1rem;
+    text-align: center;
+}
+
+.actor-card img {
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    margin-bottom: 1rem;
+}
+
+.actor-name {
+    font-size: 1.3rem;
+    color: var(--highlight-color);
+}
+
+.known-for {
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.loading {
+    text-align: center;
+    font-size: 1.5rem;
+    padding: 3rem;
+}
+
+.loader {
+    text-align: center;
+    padding: 1rem;
+    height: 50px; /* Give it some space */
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+    .popup {
+        max-width: 90%;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+    }
+}

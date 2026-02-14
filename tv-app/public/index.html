@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TV & Movie App</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Cinema Hub</h1>
+        <p>Your guide to the best of 2026</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-link active" data-tab="movies">Movies</button>
+        <button class="tab-link" data-tab="series">Series</button>
+        <button class="tab-link" data-tab="actors">Actor Search</button>
+    </div>
+
+    <main id="content" class="tab-content active" data-tab-content="movies">
+        <!-- Movies content will be loaded here -->
+    </main>
+    <main id="content-series" class="tab-content" data-tab-content="series">
+        <!-- Series content will be loaded here -->
+    </main>
+    <main id="content-actors" class="tab-content" data-tab-content="actors">
+        <div class="search-container">
+            <input type="text" id="actor-search-input" placeholder="Enter actor's name...">
+            <button id="actor-search-button">Search</button>
+        </div>
+        <div id="actor-results"></div>
+    </main>
+
+    <script src="/script.js"></script>
+</body>
+</html>
