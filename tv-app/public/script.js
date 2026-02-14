@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentPopup = null;
     let movieState = { page: 1, isLoading: false, totalPages: Infinity, observer: null };
     let seriesState = { page: 1, isLoading: false, totalPages: Infinity, observer: null };
+    const detailsCache = new Map(); // Cache for movie/series details
 
     // --- Tab Handling ---
     tabs.forEach(tab => {
@@ -236,8 +237,16 @@ document.addEventListener('DOMContentLoaded', () => {
                 const id = card.dataset.id;
                 const type = card.dataset.type;
                 const apiEndpointType = type === 'tv' ? 'series' : type;
-                const response = await fetch(`${API_BASE_URL}/api/${apiEndpointType}/${id}/details`);
-                const details = await response.json();
+                const cacheKey = `${type}-${id}`;
+
+                let details;
+                if (detailsCache.has(cacheKey)) {
+                    details = detailsCache.get(cacheKey);
+                } else {
+                    const response = await fetch(`${API_BASE_URL}/api/${apiEndpointType}/${id}/details`);
+                    details = await response.json();
+                    detailsCache.set(cacheKey, details); // Store in cache
+                }
                 showPopup(details, card, mouseEvent); // Pass mouseEvent
             } catch (error) {
                 console.error(`Error fetching details:`, error);
