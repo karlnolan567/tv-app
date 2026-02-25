@@ -176,14 +176,13 @@ document.addEventListener('DOMContentLoaded', () => {
     
     function renderActors(actors, element, type) {
         const grid = element.querySelector('.grid');
-        const title = type === 'popular' ? 'Popular Actors' : 'Search Results';
 
         if (!actors || actors.length === 0) {
-            element.innerHTML = `<h2 class="grid-title">${title}</h2><p class="loading">No actors found.</p>`;
+            element.innerHTML = `<p class="loading">No actors found.</p>`;
             return;
         }
 
-        element.innerHTML = `<h2 class="grid-title">${title}</h2><div class="grid"></div>`;
+        element.innerHTML = `<div class="grid"></div>`;
         const newGrid = element.querySelector('.grid');
 
         actors.forEach(actor => {

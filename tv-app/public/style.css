@@ -88,7 +88,7 @@ header h1 {
 }
 
 .card.is-loading-details {
-    background-color: yellow !important; /* Visual feedback for loading details */
+    /* No visual feedback for loading details */
 }
 
 .card:hover {
