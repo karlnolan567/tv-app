@@ -78,24 +78,34 @@ app.get('/api/actors', async (req, res) => {
     }
 });
 
+// API endpoint for popular actors
+app.get('/api/actors/popular', async (req, res) => {
+  try {
+    const response = await tmdb.get('/person/popular', {
+      params: {
+        page: 1,
+      },
+    });
+    res.json(response.data.results);
+  } catch (error) {
+    console.error('Error fetching popular actors:', error);
+    res.status(500).json({ message: 'Error fetching popular actors' });
+  }
+});
 
-// API endpoint for searching actors
-app.get('/api/actors', async (req, res) => {
-    const query = req.query.search;
-    if (!query) {
-        return res.status(400).json({ message: 'Search query is required' });
-    }
+// API endpoint for an actor's details
+app.get('/api/actor/:id', async (req, res) => {
+    const { id } = req.params;
     try {
-        const response = await tmdb.get('/search/person', {
+        const response = await tmdb.get(`/person/${id}`, {
             params: {
-                query: query,
-                page: 1
+                append_to_response: 'combined_credits'
             }
         });
-        res.json(response.data.results);
+        res.json(response.data);
     } catch (error) {
-        console.error('Error searching for actors:', error);
-        res.status(500).json({ message: 'Error searching for actors' });
+        console.error(`Error fetching actor ${id} details:`, error);
+        res.status(500).json({ message: 'Error fetching actor details' });
     }
 });
 

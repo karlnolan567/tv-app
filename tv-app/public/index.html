@@ -7,6 +7,9 @@
     <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+    <div id="loading-spinner" class="spinner-overlay" style="display: none;">
+        <div class="hourglass"></div>
+    </div>
 
     <header>
         <h1>Cinema Hub</h1>
@@ -28,7 +31,6 @@
     <main id="content-actors" class="tab-content" data-tab-content="actors">
         <div class="search-container">
             <input type="text" id="actor-search-input" placeholder="Enter actor's name...">
-            <button id="actor-search-button">Search</button>
         </div>
         <div id="actor-results"></div>
     </main>

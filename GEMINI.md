@@ -1,10 +1,48 @@
-**Summary of Interaction and Agent Configuration**
+# Project: TV & Movie App
 
-**Current Progress:**
-This session began with the user setting the `experimental.plan` configuration to `true`. I then explained how "plan mode" functions within the Gemini CLI. I clarified my current working directory and the project's file structure. An attempt to read `GEMINI.md` outside the workspace was made, and I reported the security restriction while providing the initial content I received from that file. The user also provided several code snippets.
+This project is a web application that allows users to browse and search for top-rated movies and TV series from 2026, and search for actors. It is built with Node.js, Express, and uses the The Movie Database (TMDB) API.
 
-**Architectural Decisions (Agent Configuration):**
-The primary architectural decision for this interaction is the activation of `experimental.plan` to `true`. This instructs me, the Gemini CLI agent, to utilize advanced planning features in my operation, potentially influencing how I break down and execute future tasks.
+## Project Structure
 
-**Pending Steps:**
-Currently, there are no specific pending development steps for the user's project within this interaction. The immediate pending step is to save this summary to `GEMINI.md` at the root of the project.
+- `server.js`: The main entry point for the application. It's an Express server that handles API requests and serves the frontend.
+- `public/`: This directory contains the static frontend files:
+    - `index.html`: The main HTML file.
+    - `style.css`: The stylesheet.
+    - `script.js`: The client-side JavaScript that fetches data from the API and renders it.
+- `package.json`: Defines the project's dependencies and scripts.
+- `.env`: This file is required to store the TMDB API key. It is not checked into version control.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js and npm
+- A TMDB API key
+
+### Installation and Running
+
+1.  **Clone the repository.**
+2.  **Install dependencies:**
+    ```bash
+    cd tv-app
+    npm install
+    ```
+3.  **Create a `.env` file** in the `tv-app` directory and add your TMDB API key:
+    ```
+    TMDB_API_KEY=your_api_key_here
+    ```
+4.  **Start the server:**
+    ```bash
+    npm start
+    ```
+The application will be available at http://localhost:3000.
+
+## API Endpoints
+
+The server provides the following API endpoints:
+
+-   `GET /api/movies`: Returns a paginated list of top-rated movies from 2026.
+-   `GET /api/series`: Returns a paginated list of top-rated TV series from 2026.
+-   `GET /api/actors?search=<query>`: Searches for actors by name.
+-   `GET /api/movie/:id/details`: Returns details for a specific movie, including the cast.
+-   `GET /api/series/:id/details`: Returns details for a specific TV series, including the cast.
